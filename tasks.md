@@ -167,19 +167,19 @@
 
 > **Escopo:** Criar um wrapper robusto sobre a biblioteca `yfinance` que retorne um `pandas.DataFrame` com os candles OHLCV dos últimos N dias para um ticker. Deve tratar erros, tickers inválidos e dados ausentes.
 
-- [ ] **6.1** Importar `yfinance as yf`, `pandas as pd`, `loguru.logger` e `settings`
-- [ ] **6.2** Criar função `fetch_ohlcv(ticker: str, lookback_days: int) -> pd.DataFrame`:
-  - [ ] **6.2.1** Calcular `start_date` subtraindo `lookback_days` da data atual com `datetime.timedelta`
-  - [ ] **6.2.2** Chamar `yf.download(ticker, start=start_date, interval="1d", auto_adjust=True)` com `progress=False`
-  - [ ] **6.2.3** Validar que o DataFrame retornado não está vazio; levantar `ValueError` com mensagem clara se vazio
-  - [ ] **6.2.4** Renomear colunas para lowercase: `open`, `high`, `low`, `close`, `volume`
-  - [ ] **6.2.5** Descartar linhas com `NaN` em qualquer coluna OHLCV
-  - [ ] **6.2.6** Ordenar o DataFrame por data (ascending)
-  - [ ] **6.2.7** Adicionar coluna `ticker` ao DataFrame
-  - [ ] **6.2.8** Logar quantidade de candles retornados com `logger.debug`
-- [ ] **6.3** Tratar exceção genérica com `try/except Exception` e logar o erro com `logger.error`; retornar `None` em caso de falha
-- [ ] **6.4** Criar função `get_current_price(ticker: str) -> float | None` que retorna o último preço de fechamento
-- [ ] **6.5** Criar função `get_price_change_pct(df: pd.DataFrame) -> float` que retorna a variação percentual do último candle em relação ao anterior
+- [x] **6.1** Importar `yfinance as yf`, `pandas as pd`, `loguru.logger` e `settings`
+- [x] **6.2** Criar função `fetch_ohlcv(ticker: str, lookback_days: int) -> pd.DataFrame`:
+  - [x] **6.2.1** Calcular `start_date` subtraindo `lookback_days` da data atual com `datetime.timedelta`
+  - [x] **6.2.2** Chamar `yf.download(ticker, start=start_date, interval="1d", auto_adjust=True)` com `progress=False`
+  - [x] **6.2.3** Validar que o DataFrame retornado não está vazio; levantar `ValueError` com mensagem clara se vazio
+  - [x] **6.2.4** Renomear colunas para lowercase: `open`, `high`, `low`, `close`, `volume`
+  - [x] **6.2.5** Descartar linhas com `NaN` em qualquer coluna OHLCV
+  - [x] **6.2.6** Ordenar o DataFrame por data (ascending)
+  - [x] **6.2.7** Adicionar coluna `ticker` ao DataFrame
+  - [x] **6.2.8** Logar quantidade de candles retornados com `logger.debug`
+- [x] **6.3** Tratar exceção genérica com `try/except Exception` e logar o erro com `logger.error`; retornar `None` em caso de falha
+- [x] **6.4** Criar função `get_current_price(ticker: str) -> float | None` que retorna o último preço de fechamento
+- [x] **6.5** Criar função `get_price_change_pct(df: pd.DataFrame) -> float` que retorna a variação percentual do último candle em relação ao anterior
 
 ---
 
@@ -187,17 +187,17 @@
 
 > **Escopo:** Criar um wrapper para a API `brapi.dev` como fonte alternativa de dados para ações da B3, ativado quando `yfinance` falha ou retorna dados incompletos para tickers `.SA`.
 
-- [ ] **7.1** Importar `httpx`, `loguru.logger` e `settings`
-- [ ] **7.2** Definir constante `BRAPI_BASE_URL = "https://brapi.dev/api"`
-- [ ] **7.3** Criar função assíncrona `fetch_ohlcv_brapi(ticker: str, lookback_days: int) -> pd.DataFrame | None`:
-  - [ ] **7.3.1** Remover sufixo `.SA` do ticker se presente (brapi usa apenas o código, ex: `PETR4`)
-  - [ ] **7.3.2** Montar URL: `{BRAPI_BASE_URL}/quote/{ticker}?range=3mo&interval=1d`
-  - [ ] **7.3.3** Fazer requisição GET com `httpx.AsyncClient` e timeout de 10s
-  - [ ] **7.3.4** Parsear JSON e extrair lista de candles do campo `results[0].historicalDataPrice`
-  - [ ] **7.3.5** Converter para `pd.DataFrame` com colunas `date`, `open`, `high`, `low`, `close`, `volume`
-  - [ ] **7.3.6** Converter coluna `date` (timestamp Unix) para `datetime` e definir como índice
-  - [ ] **7.3.7** Ordenar por data ascending e descartar NaN
-- [ ] **7.4** Tratar `httpx.HTTPError`, `KeyError` e `ValueError` individualmente com logs específicos
+- [x] **7.1** Importar `httpx`, `loguru.logger` e `settings`
+- [x] **7.2** Definir constante `BRAPI_BASE_URL = "https://brapi.dev/api"`
+- [x] **7.3** Criar função assíncrona `fetch_ohlcv_brapi(ticker: str, lookback_days: int) -> pd.DataFrame | None`:
+  - [x] **7.3.1** Remover sufixo `.SA` do ticker se presente (brapi usa apenas o código, ex: `PETR4`)
+  - [x] **7.3.2** Montar URL: `{BRAPI_BASE_URL}/quote/{ticker}?range=3mo&interval=1d`
+  - [x] **7.3.3** Fazer requisição GET com `httpx.AsyncClient` e timeout de 10s
+  - [x] **7.3.4** Parsear JSON e extrair lista de candles do campo `results[0].historicalDataPrice`
+  - [x] **7.3.5** Converter para `pd.DataFrame` com colunas `date`, `open`, `high`, `low`, `close`, `volume`
+  - [x] **7.3.6** Converter coluna `date` (timestamp Unix) para `datetime` e definir como índice
+  - [x] **7.3.7** Ordenar por data ascending e descartar NaN
+- [x] **7.4** Tratar `httpx.HTTPError`, `KeyError` e `ValueError` individualmente com logs específicos
 
 ---
 
