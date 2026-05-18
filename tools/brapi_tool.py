@@ -8,6 +8,7 @@ BRAPI_BASE_URL = "https://brapi.dev/api"
 
 
 async def fetch_ohlcv_brapi(ticker: str, lookback_days: int) -> pd.DataFrame | None:
+    """Busca candles OHLCV na brapi como fallback para ativos da B3."""
     normalized_ticker = ticker.removesuffix(".SA")
     url = f"{BRAPI_BASE_URL}/quote/{normalized_ticker}?range=3mo&interval=1d"
     timeout_seconds = int(getattr(settings, "brapi_timeout_seconds", 10))

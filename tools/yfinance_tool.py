@@ -8,6 +8,7 @@ from config.settings import settings
 
 
 def fetch_ohlcv(ticker: str, lookback_days: int) -> pd.DataFrame | None:
+    """Busca candles OHLCV diários no yfinance para um ticker em janela de dias."""
     try:
         start_date = datetime.now() - timedelta(days=lookback_days)
         df = yf.download(
@@ -39,6 +40,7 @@ def fetch_ohlcv(ticker: str, lookback_days: int) -> pd.DataFrame | None:
 
 
 def get_current_price(ticker: str) -> float | None:
+    """Retorna o último preço de fechamento disponível para o ticker."""
     df = fetch_ohlcv(ticker=ticker, lookback_days=settings.lookback_days)
     if df is None or df.empty:
         return None
@@ -46,6 +48,7 @@ def get_current_price(ticker: str) -> float | None:
 
 
 def get_price_change_pct(df: pd.DataFrame) -> float:
+    """Calcula a variação percentual do último fechamento versus o penúltimo."""
     if len(df.index) < 2:
         return 0.0
     previous_close = float(df["close"].iloc[-2])

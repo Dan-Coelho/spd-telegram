@@ -1,0 +1,1 @@
+from tools.candlestick_patterns import detect_patterns as detect_patterns
