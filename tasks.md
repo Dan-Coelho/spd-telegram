@@ -205,23 +205,23 @@
 
 > **Escopo:** Calcular todos os indicadores técnicos definidos no PRD seção 11.1 sobre o DataFrame OHLCV, retornando o DataFrame enriquecido com novas colunas para cada indicador.
 
-- [ ] **8.1** Importar `pandas_ta as ta`, `pandas as pd` e `loguru.logger`
-- [ ] **8.2** Criar função `calculate_indicators(df: pd.DataFrame) -> pd.DataFrame`:
-  - [ ] **8.2.1** Calcular SMA20: `df.ta.sma(length=20, append=True)` → coluna `SMA_20`
-  - [ ] **8.2.2** Calcular SMA50: `df.ta.sma(length=50, append=True)` → coluna `SMA_50`
-  - [ ] **8.2.3** Calcular SMA200: `df.ta.sma(length=200, append=True)` → coluna `SMA_200`
-  - [ ] **8.2.4** Calcular EMA9: `df.ta.ema(length=9, append=True)` → coluna `EMA_9`
-  - [ ] **8.2.5** Calcular EMA21: `df.ta.ema(length=21, append=True)` → coluna `EMA_21`
-  - [ ] **8.2.6** Calcular RSI14: `df.ta.rsi(length=14, append=True)` → coluna `RSI_14`
-  - [ ] **8.2.7** Calcular MACD(12,26,9): `df.ta.macd(fast=12, slow=26, signal=9, append=True)` → colunas `MACD_12_26_9`, `MACDh_12_26_9`, `MACDs_12_26_9`
-  - [ ] **8.2.8** Calcular Bollinger Bands(20,2): `df.ta.bbands(length=20, std=2, append=True)` → colunas `BBL_20_2.0`, `BBM_20_2.0`, `BBU_20_2.0`, `BBB_20_2.0`
-  - [ ] **8.2.9** Calcular ATR14: `df.ta.atr(length=14, append=True)` → coluna `ATRr_14`
-  - [ ] **8.2.10** Calcular OBV: `df.ta.obv(append=True)` → coluna `OBV`
-  - [ ] **8.2.11** Calcular Volume Relativo: `df['volume_rel'] = df['volume'] / df['volume'].rolling(20).mean()`
-- [ ] **8.3** Criar função `get_indicator_summary(df: pd.DataFrame) -> dict` que retorna um dicionário com os valores mais recentes (last row) de cada indicador calculado, para facilitar a passagem ao LLM
-- [ ] **8.4** Criar função `detect_macd_crossover(df: pd.DataFrame) -> str` que retorna `"bullish"`, `"bearish"` ou `"none"` com base na última cruzamento de linha MACD vs sinal
-- [ ] **8.5** Criar função `classify_rsi(rsi_value: float) -> str` que retorna `"sobrecomprado"` (>70), `"sobrevendido"` (<30) ou `"neutro"`
-- [ ] **8.6** Criar função `detect_bollinger_squeeze(df: pd.DataFrame) -> bool` que retorna `True` se a largura das bandas (`BBB`) estiver abaixo do percentil 20 dos últimos 50 candles
+- [x] **8.1** Importar `pandas_ta as ta`, `pandas as pd` e `loguru.logger`
+- [x] **8.2** Criar função `calculate_indicators(df: pd.DataFrame) -> pd.DataFrame`:
+  - [x] **8.2.1** Calcular SMA20: `df.ta.sma(length=20, append=True)` → coluna `SMA_20`
+  - [x] **8.2.2** Calcular SMA50: `df.ta.sma(length=50, append=True)` → coluna `SMA_50`
+  - [x] **8.2.3** Calcular SMA200: `df.ta.sma(length=200, append=True)` → coluna `SMA_200`
+  - [x] **8.2.4** Calcular EMA9: `df.ta.ema(length=9, append=True)` → coluna `EMA_9`
+  - [x] **8.2.5** Calcular EMA21: `df.ta.ema(length=21, append=True)` → coluna `EMA_21`
+  - [x] **8.2.6** Calcular RSI14: `df.ta.rsi(length=14, append=True)` → coluna `RSI_14`
+  - [x] **8.2.7** Calcular MACD(12,26,9): `df.ta.macd(fast=12, slow=26, signal=9, append=True)` → colunas `MACD_12_26_9`, `MACDh_12_26_9`, `MACDs_12_26_9`
+  - [x] **8.2.8** Calcular Bollinger Bands(20,2): `df.ta.bbands(length=20, std=2, append=True)` → colunas `BBL_20_2.0`, `BBM_20_2.0`, `BBU_20_2.0`, `BBB_20_2.0`
+  - [x] **8.2.9** Calcular ATR14: `df.ta.atr(length=14, append=True)` → coluna `ATRr_14`
+  - [x] **8.2.10** Calcular OBV: `df.ta.obv(append=True)` → coluna `OBV`
+  - [x] **8.2.11** Calcular Volume Relativo: `df['volume_rel'] = df['volume'] / df['volume'].rolling(20).mean()`
+- [x] **8.3** Criar função `get_indicator_summary(df: pd.DataFrame) -> dict` que retorna um dicionário com os valores mais recentes (last row) de cada indicador calculado, para facilitar a passagem ao LLM
+- [x] **8.4** Criar função `detect_macd_crossover(df: pd.DataFrame) -> str` que retorna `"bullish"`, `"bearish"` ou `"none"` com base na última cruzamento de linha MACD vs sinal
+- [x] **8.5** Criar função `classify_rsi(rsi_value: float) -> str` que retorna `"sobrecomprado"` (>70), `"sobrevendido"` (<30) ou `"neutro"`
+- [x] **8.6** Criar função `detect_bollinger_squeeze(df: pd.DataFrame) -> bool` que retorna `True` se a largura das bandas (`BBB`) estiver abaixo do percentil 20 dos últimos 50 candles
 
 ---
 
@@ -229,27 +229,27 @@
 
 > **Escopo:** Implementar detecção dos padrões de candlestick listados no PRD seção 11.2, retornando uma lista de padrões identificados nos últimos 3 candles.
 
-- [ ] **9.1** Criar arquivo `tools/candlestick_patterns.py`
-- [ ] **9.2** Importar `pandas as pd`
-- [ ] **9.3** Criar função auxiliar `is_bullish(candle: pd.Series) -> bool` — retorna `True` se `close > open`
-- [ ] **9.4** Criar função auxiliar `is_bearish(candle: pd.Series) -> bool`
-- [ ] **9.5** Criar função auxiliar `body_size(candle: pd.Series) -> float` — retorna `abs(close - open)`
-- [ ] **9.6** Criar função auxiliar `upper_shadow(candle: pd.Series) -> float` — retorna `high - max(open, close)`
-- [ ] **9.7** Criar função auxiliar `lower_shadow(candle: pd.Series) -> float` — retorna `min(open, close) - low`
-- [ ] **9.8** Implementar `detect_doji(candle: pd.Series) -> bool` — corpo < 10% do range total
-- [ ] **9.9** Implementar `detect_hammer(candle: pd.Series) -> bool` — sombra inferior >= 2x o corpo, sombra superior pequena, candle de baixa antes
-- [ ] **9.10** Implementar `detect_shooting_star(candle: pd.Series) -> bool` — sombra superior >= 2x o corpo, sombra inferior pequena
-- [ ] **9.11** Implementar `detect_bullish_engulfing(prev: pd.Series, curr: pd.Series) -> bool` — `prev` bearish, `curr` bullish e engolfa o corpo anterior
-- [ ] **9.12** Implementar `detect_bearish_engulfing(prev: pd.Series, curr: pd.Series) -> bool`
-- [ ] **9.13** Implementar `detect_morning_star(c1: pd.Series, c2: pd.Series, c3: pd.Series) -> bool` — bearish grande, doji/pequeno, bullish grande que fecha acima do meio do c1
-- [ ] **9.14** Implementar `detect_evening_star(c1, c2, c3) -> bool` — inverso do morning star
-- [ ] **9.15** Implementar `detect_inside_bar(prev: pd.Series, curr: pd.Series) -> bool` — high e low do curr dentro do range do prev
-- [ ] **9.16** Criar função principal `detect_patterns(df: pd.DataFrame) -> list[str]`:
-  - [ ] **9.16.1** Pegar os últimos 3 candles do DataFrame
-  - [ ] **9.16.2** Executar cada detector sobre os candles relevantes
-  - [ ] **9.16.3** Retornar lista de strings com nomes dos padrões detectados (ex: `["Bullish Engulfing", "Hammer"]`)
-  - [ ] **9.16.4** Retornar lista vazia se nenhum padrão for detectado
-- [ ] **9.17** Adicionar `detect_patterns` ao `tools/__init__.py` para facilitar importação
+- [x] **9.1** Criar arquivo `tools/candlestick_patterns.py`
+- [x] **9.2** Importar `pandas as pd`
+- [x] **9.3** Criar função auxiliar `is_bullish(candle: pd.Series) -> bool` — retorna `True` se `close > open`
+- [x] **9.4** Criar função auxiliar `is_bearish(candle: pd.Series) -> bool`
+- [x] **9.5** Criar função auxiliar `body_size(candle: pd.Series) -> float` — retorna `abs(close - open)`
+- [x] **9.6** Criar função auxiliar `upper_shadow(candle: pd.Series) -> float` — retorna `high - max(open, close)`
+- [x] **9.7** Criar função auxiliar `lower_shadow(candle: pd.Series) -> float` — retorna `min(open, close) - low`
+- [x] **9.8** Implementar `detect_doji(candle: pd.Series) -> bool` — corpo < 10% do range total
+- [x] **9.9** Implementar `detect_hammer(candle: pd.Series) -> bool` — sombra inferior >= 2x o corpo, sombra superior pequena, candle de baixa antes
+- [x] **9.10** Implementar `detect_shooting_star(candle: pd.Series) -> bool` — sombra superior >= 2x o corpo, sombra inferior pequena
+- [x] **9.11** Implementar `detect_bullish_engulfing(prev: pd.Series, curr: pd.Series) -> bool` — `prev` bearish, `curr` bullish e engolfa o corpo anterior
+- [x] **9.12** Implementar `detect_bearish_engulfing(prev: pd.Series, curr: pd.Series) -> bool`
+- [x] **9.13** Implementar `detect_morning_star(c1: pd.Series, c2: pd.Series, c3: pd.Series) -> bool` — bearish grande, doji/pequeno, bullish grande que fecha acima do meio do c1
+- [x] **9.14** Implementar `detect_evening_star(c1, c2, c3) -> bool` — inverso do morning star
+- [x] **9.15** Implementar `detect_inside_bar(prev: pd.Series, curr: pd.Series) -> bool` — high e low do curr dentro do range do prev
+- [x] **9.16** Criar função principal `detect_patterns(df: pd.DataFrame) -> list[str]`:
+  - [x] **9.16.1** Pegar os últimos 3 candles do DataFrame
+  - [x] **9.16.2** Executar cada detector sobre os candles relevantes
+  - [x] **9.16.3** Retornar lista de strings com nomes dos padrões detectados (ex: `["Bullish Engulfing", "Hammer"]`)
+  - [x] **9.16.4** Retornar lista vazia se nenhum padrão for detectado
+- [x] **9.17** Adicionar `detect_patterns` ao `tools/__init__.py` para facilitar importação
 
 ---
 
@@ -257,32 +257,32 @@
 
 > **Escopo:** Orquestrar a coleta de dados de mercado para um ticker, usando `yfinance_tool` com fallback para `brapi_tool`, calcular indicadores, detectar padrões e retornar uma estrutura de dados consolidada por ticker.
 
-- [ ] **10.1** Definir dataclass ou TypedDict `MarketDataResult` com campos:
-  - [ ] **10.1.1** `ticker: str`
-  - [ ] **10.1.2** `current_price: float`
-  - [ ] **10.1.3** `price_change_pct: float`
-  - [ ] **10.1.4** `df: pd.DataFrame` (OHLCV + indicadores)
-  - [ ] **10.1.5** `indicators: dict` (resumo dos valores mais recentes)
-  - [ ] **10.1.6** `patterns: list[str]`
-  - [ ] **10.1.7** `support_level: float`
-  - [ ] **10.1.8** `resistance_level: float`
-  - [ ] **10.1.9** `data_source: str` (`"yfinance"` ou `"brapi"`)
-  - [ ] **10.1.10** `error: str | None`
-- [ ] **10.2** Implementar função `calculate_support_resistance(df: pd.DataFrame) -> tuple[float, float]`:
-  - [ ] **10.2.1** Calcular suporte como o mínimo dos últimos 20 candles
-  - [ ] **10.2.2** Calcular resistência como o máximo dos últimos 20 candles
-- [ ] **10.3** Implementar função `fetch_market_data(ticker: str) -> MarketDataResult`:
-  - [ ] **10.3.1** Tentar coletar via `yfinance_tool.fetch_ohlcv()`
-  - [ ] **10.3.2** Se retornar `None` ou lançar exceção, tentar `brapi_tool.fetch_ohlcv_brapi()` como fallback
-  - [ ] **10.3.3** Se ambos falharem, retornar `MarketDataResult` com `error` preenchido
-  - [ ] **10.3.4** Chamar `indicators_tool.calculate_indicators()` sobre o DataFrame
-  - [ ] **10.3.5** Chamar `indicators_tool.get_indicator_summary()` para obter o dict de resumo
-  - [ ] **10.3.6** Chamar `candlestick_patterns.detect_patterns()` para obter lista de padrões
-  - [ ] **10.3.7** Chamar `calculate_support_resistance()` para obter suporte e resistência
-  - [ ] **10.3.8** Chamar `yfinance_tool.get_current_price()` e `get_price_change_pct()`
-  - [ ] **10.3.9** Logar o sucesso ou falha com `logger.info` / `logger.error`
-  - [ ] **10.3.10** Retornar `MarketDataResult` preenchido
-- [ ] **10.4** Implementar função `fetch_all_tickers(tickers: list[str]) -> list[MarketDataResult]` que itera sobre todos os tickers e coleta dados em paralelo usando `asyncio.gather` ou sequencialmente com tratamento individual de erros
+- [x] **10.1** Definir dataclass ou TypedDict `MarketDataResult` com campos:
+  - [x] **10.1.1** `ticker: str`
+  - [x] **10.1.2** `current_price: float`
+  - [x] **10.1.3** `price_change_pct: float`
+  - [x] **10.1.4** `df: pd.DataFrame` (OHLCV + indicadores)
+  - [x] **10.1.5** `indicators: dict` (resumo dos valores mais recentes)
+  - [x] **10.1.6** `patterns: list[str]`
+  - [x] **10.1.7** `support_level: float`
+  - [x] **10.1.8** `resistance_level: float`
+  - [x] **10.1.9** `data_source: str` (`"yfinance"` ou `"brapi"`)
+  - [x] **10.1.10** `error: str | None`
+- [x] **10.2** Implementar função `calculate_support_resistance(df: pd.DataFrame) -> tuple[float, float]`:
+  - [x] **10.2.1** Calcular suporte como o mínimo dos últimos 20 candles
+  - [x] **10.2.2** Calcular resistência como o máximo dos últimos 20 candles
+- [x] **10.3** Implementar função `fetch_market_data(ticker: str) -> MarketDataResult`:
+  - [x] **10.3.1** Tentar coletar via `yfinance_tool.fetch_ohlcv()`
+  - [x] **10.3.2** Se retornar `None` ou lançar exceção, tentar `brapi_tool.fetch_ohlcv_brapi()` como fallback
+  - [x] **10.3.3** Se ambos falharem, retornar `MarketDataResult` com `error` preenchido
+  - [x] **10.3.4** Chamar `indicators_tool.calculate_indicators()` sobre o DataFrame
+  - [x] **10.3.5** Chamar `indicators_tool.get_indicator_summary()` para obter o dict de resumo
+  - [x] **10.3.6** Chamar `candlestick_patterns.detect_patterns()` para obter lista de padrões
+  - [x] **10.3.7** Chamar `calculate_support_resistance()` para obter suporte e resistência
+  - [x] **10.3.8** Chamar `yfinance_tool.get_current_price()` e `get_price_change_pct()`
+  - [x] **10.3.9** Logar o sucesso ou falha com `logger.info` / `logger.error`
+  - [x] **10.3.10** Retornar `MarketDataResult` preenchido
+- [x] **10.4** Implementar função `fetch_all_tickers(tickers: list[str]) -> list[MarketDataResult]` que itera sobre todos os tickers e coleta dados em paralelo usando `asyncio.gather` ou sequencialmente com tratamento individual de erros
 
 ---
 
